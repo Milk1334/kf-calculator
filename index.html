@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101827"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg" type="image/svg+xml">
+<title>KF 클리어 도감 v5</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101827;color:#eff6ff;font:16px system-ui;padding:16px}main{max-width:690px;margin:auto}
+h1{font-size:25px}h2{font-size:19px;margin-top:0}section{background:#202d42;border-radius:16px;padding:17px;margin:14px 0}
+input,textarea,select,button{font:inherit;border-radius:9px;padding:10px;max-width:100%}textarea{width:100%;background:#101827;color:white;border:1px solid #586b84}
+input,select{background:#101827;color:white;border:1px solid #586b84}button{background:#83e1c1;color:#10251f;border:0;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.5}.wide{width:100%;margin-top:10px}.secondary{background:#43536c;color:white}
+small{color:#b9c8db}#total{font-size:32px;color:#83e1c1}#status,#connection{white-space:pre-wrap;overflow-wrap:anywhere}
+.item{border-top:1px solid #506178;display:flex;flex-wrap:wrap;align-items:center;gap:9px;padding:12px 0}.item>div{flex:1;min-width:140px}
+.item small{display:block;margin-top:5px}label{display:block;margin-top:10px}a{color:#83e1c1}p{line-height:1.5}
+</style></head><body><main>
+<h1>⚔️ KF 클리어 도감 <small>v5.0</small></h1>
+<section><small>예상 보정 유저포인트</small><div id="total">0 UP</div><p id="count"></p><p id="delta"></p>
+<button id="refresh" class="wide">현재 순위 및 점수 갱신</button><p><small id="updated"></small></p>
+<p id="connection">연결 대기</p><button id="test" class="secondary wide">API 연결 테스트 (1위 조회)</button></section>
+<section><h2>기기 보정</h2><small>공식 배율을 직접 입력하세요. 미설정은 1배로 임시 계산됩니다. 2.2 FPS 보너스와 기기 보너스는 구분하세요.</small>
+<label>모바일 120 FPS 최종 배율 <input type="number" id="b120" min=".01" step=".01" placeholder="미설정"></label>
+<label>모바일 60 FPS 최종 배율 <input type="number" id="b60" min=".01" step=".01" placeholder="미설정"></label>
+<p><a href="https://gmdkoreaforum.com/tools" target="_blank" rel="noopener">한국포럼 공식 계산기</a></p></section>
+<section><h2>클리어 맵 등록</h2><textarea id="ranks" rows="4" placeholder="현재 순위: 231, 340, 415"></textarea>
+<label>플레이 환경 <select id="mode"><option value="pc">PC</option><option value="m120">모바일 120 FPS</option><option value="m60">모바일 60 FPS</option></select></label>
+<button id="add" class="wide">순위로 맵 추가</button><p id="status" role="status"></p>
+<small>한 번 추가하면 고유 ID를 저장하여 추후 순위가 바뀌어도 같은 맵을 조회합니다.</small></section>
+<section><h2>나의 클리어 목록</h2><div id="list"></div></section>
+<section><h2>백업 및 복원</h2><button id="export" class="secondary">백업 내보내기</button> <button id="import" class="secondary">백업 복원</button>
+<input id="file" type="file" accept=".json,application/json" hidden>
+<p><small>기록은 이 기기의 브라우저에 저장됩니다. 다른 기기에는 자동 동기화되지 않으므로 백업해 주세요. API 갱신은 인터넷 연결이 필요합니다. 이 앱은 비공식 예상 점수 계산기입니다.</small></p></section>
+</main><script src="./app.js" defer></script>
+<script>if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('./sw.js').catch(()=>{});</script></body></html>
